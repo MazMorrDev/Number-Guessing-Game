@@ -5,7 +5,7 @@
 while (true)
 {
     Random random = new();
-    int randomNumber = random.Next(1, 101);
+    int randomNumber = random.Next(1, 101); // This generates a random number between 1 and 100
 
     Console.WriteLine("Please select the difficulty level:\n" +
     "1. Easy (10 chances)\n" +
