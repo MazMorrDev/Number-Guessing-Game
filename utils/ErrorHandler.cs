@@ -1,6 +1,6 @@
 ﻿namespace NumberGuessingGame;
 
-public class ErrorHandler
+public static class ErrorHandler
 {
-
+    
 }
