@@ -2,9 +2,9 @@
 
 namespace NumberGuessingGame;
 
-public class PhaseChooser(StorageService storageService)
+public class PhaseChooser(RecordService recordService)
 {
-    private readonly StorageService _storageService = storageService; 
+    private readonly RecordService _recordService = recordService; 
     public int? ChooseDifficulty()
     {
         Console.WriteLine("Please select the difficulty level:\n" +
@@ -78,12 +78,7 @@ public class PhaseChooser(StorageService storageService)
                 ErrorHandler.Warning($"Congratulations! You guessed the correct number in {i++} attempts.");
                 stopwatch.Stop();
                 ConsoleWriter.WriteWithFontColor($"Time: {stopwatch.Elapsed.Seconds}", ConsoleColor.Green);
-                Record record = new()
-                {
-                    Difficulty = difficulty,
-                    Time = stopwatch.Elapsed.Seconds.ToString()
-                };
-                _storageService.Save()
+
                 return;
             }
             if (i + 1 == triesNumber)
