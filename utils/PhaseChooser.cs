@@ -1,6 +1,6 @@
 ﻿namespace NumberGuessingGame;
 
-public static class FlowChooser
+public static class PhaseChooser
 {
     public static int? ChooseDifficulty()
     {
