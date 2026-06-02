@@ -1,8 +1,11 @@
-﻿namespace NumberGuessingGame;
+﻿using System.Diagnostics;
 
-public static class PhaseChooser
+namespace NumberGuessingGame;
+
+public class PhaseChooser(StorageService storageService)
 {
-    public static int? ChooseDifficulty()
+    private readonly StorageService _storageService = storageService; 
+    public int? ChooseDifficulty()
     {
         Console.WriteLine("Please select the difficulty level:\n" +
             "1. Easy (10 chances)\n" +
@@ -34,8 +37,20 @@ public static class PhaseChooser
         }
     }
 
-    public static void StartGame(int? triesNumber, int randomNumber)
+    public void StartGame(int? triesNumber, int randomNumber)
     {
+        Stopwatch stopwatch = new();
+        stopwatch.Start();
+
+        Difficulty difficulty;
+
+        switch (triesNumber)
+        {
+            case 10: difficulty = Difficulty.Easy; break;
+            case 5: difficulty = Difficulty.Medium; break;
+            case 3: difficulty = Difficulty.Hard; break;
+            default: difficulty = Difficulty.Medium; break;
+        }
         Console.WriteLine($"\nLet's start the game!");
 
         for (int i = 0; i < triesNumber; i++)
@@ -61,6 +76,14 @@ public static class PhaseChooser
             if (guess == randomNumber)
             {
                 ErrorHandler.Warning($"Congratulations! You guessed the correct number in {i++} attempts.");
+                stopwatch.Stop();
+                ConsoleWriter.WriteWithFontColor($"Time: {stopwatch.Elapsed.Seconds}", ConsoleColor.Green);
+                Record record = new()
+                {
+                    Difficulty = difficulty,
+                    Time = stopwatch.Elapsed.Seconds.ToString()
+                };
+                _storageService.Save()
                 return;
             }
             if (i + 1 == triesNumber)
