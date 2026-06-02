@@ -10,47 +10,10 @@ while (true)
     int randomNumber = random.Next(1, 101); // This generates a random number between 1 and 100
 
     int triesNumber = FlowChooser.ChooseDifficulty();
-    Console.WriteLine(triesNumber);
 
-    Console.WriteLine("Let's start the game!");
+    FlowChooser.StartGame(triesNumber, randomNumber);
 
-    for (int i = 0; i < triesNumber; i++)
-    {
-        Console.WriteLine("Enter your guess:");
-        string? guessString = Console.ReadLine();
-        int guess;
-        if (guessString == null || int.Parse(guessString.Trim()) > 100 || int.Parse(guessString.Trim()) < 1)
-        {
-            Console.WriteLine("Bad response, going back");
-            return;
-        }
-        guess = int.Parse(guessString.Trim());
-
-        if (guess < randomNumber)
-        {
-            Console.WriteLine($"Incorrect! The number is greater than {guess}.");
-        }
-        else if (guess > randomNumber)
-        {
-            Console.WriteLine($"Incorrect! The number is less than {guess}.");
-        }
-        else if (guess == randomNumber)
-        {
-            Console.WriteLine($"Congratulations! You guessed the correct number in {i++} attempts.");
-            break;
-        }
-
-        if (i == triesNumber++)
-        {
-            Console.WriteLine("I'm sorry, you lost");
-        }
-    }
-
-    Console.WriteLine("Do you want to play again? \nType \"y\" if yes or any other thing if not");
-
-    if (Console.ReadLine() != "y")
-    {
-
-    }
+    Console.WriteLine("Do you want to play again? \nType \"n\" if not or any other thing if yes");
+    if (Console.ReadLine() == "n") break;
 }
 

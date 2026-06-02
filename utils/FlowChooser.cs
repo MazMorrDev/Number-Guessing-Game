@@ -35,4 +35,41 @@ public static class FlowChooser
             default: return 5; // In case that there is any non knowed case
         }
     }
+
+    public static void StartGame(int triesNumber, int randomNumber)
+    {
+            Console.WriteLine("Let's start the game!");
+
+    for (int i = 0; i < triesNumber; i++)
+    {
+        Console.WriteLine("Enter your guess:");
+        string? guessString = Console.ReadLine();
+        int guess;
+        if (guessString == null || int.Parse(guessString.Trim()) > 100 || int.Parse(guessString.Trim()) < 1)
+        {
+            Console.WriteLine("Bad response, going back");
+            return;
+        }
+        guess = int.Parse(guessString.Trim());
+
+        if (guess < randomNumber)
+        {
+            Console.WriteLine($"Incorrect! The number is greater than {guess}.");
+        }
+        else if (guess > randomNumber)
+        {
+            Console.WriteLine($"Incorrect! The number is less than {guess}.");
+        }
+        else if (guess == randomNumber)
+        {
+            Console.WriteLine($"Congratulations! You guessed the correct number in {i++} attempts.");
+            break;
+        }
+
+        if (i == triesNumber++)
+        {
+            Console.WriteLine("I'm sorry, you lost");
+        }
+    }
+    }
 }
