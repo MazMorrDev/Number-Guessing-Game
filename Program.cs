@@ -10,11 +10,11 @@ while (true)
     int randomNumber = random.Next(1, 101); // This generates a random number between 1 and 100
 
     int? triesNumber = FlowChooser.ChooseDifficulty();
-    if(triesNumber == null) return;
+    if (triesNumber == null) return;
 
     FlowChooser.StartGame(triesNumber, randomNumber);
 
-    Console.WriteLine("Do you want to play again? \nType \"n\" if not or press Enter key to play again.");
+    Console.WriteLine("\nDo you want to play again? \nType \"n\" if not or press Enter key to play again.");
     if (Console.ReadLine() == "n") return;
 }
 

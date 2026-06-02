@@ -13,7 +13,7 @@ public static class FlowChooser
         string? difficultyResponse = Console.ReadLine();
         if (difficultyResponse == null || int.Parse(difficultyResponse.Trim()) < 1 || int.Parse(difficultyResponse.Trim()) > 3)
         {
-            Console.WriteLine("Bad response, going back");
+            ErrorHandler.Alert("Bad response, going back");
             return null;
         }
 
@@ -22,13 +22,13 @@ public static class FlowChooser
         switch (difficultyNumber)
         {
             case 1:
-                Console.WriteLine("Wonderful you have selected the Easy difficulty so I guess that you're casual");
+                ErrorHandler.Warning("Wonderful you have selected the Easy difficulty so I guess that you're casual");
                 return 10;
             case 2:
-                Console.WriteLine("Great you have selected the Medium difficulty");
+                ErrorHandler.Warning("Great you have selected the Medium difficulty");
                 return 5;
             case 3:
-                Console.WriteLine("Ouh, you have selected the Hard difficulty so I guess that you're a tryhard");
+                ErrorHandler.Warning("Ouh, you have selected the Hard difficulty so I guess that you're a tryhard");
                 return 3;
             default: return 10; // In case that there is any non knowed case
         }
@@ -36,11 +36,11 @@ public static class FlowChooser
 
     public static void StartGame(int? triesNumber, int randomNumber)
     {
-        Console.WriteLine($"Let's start the game!");
+        Console.WriteLine($"\nLet's start the game!");
 
         for (int i = 0; i < triesNumber; i++)
         {
-            Console.WriteLine($"Enter your guess:");
+            Console.WriteLine($"\nEnter your guess:");
             string? guessString = Console.ReadLine();
             int guess;
             if (guessString == null || int.Parse(guessString.Trim()) > 100 || int.Parse(guessString.Trim()) < 1)
@@ -60,12 +60,12 @@ public static class FlowChooser
             }
             if (guess == randomNumber)
             {
-                Console.WriteLine($"Congratulations! You guessed the correct number in {i++} attempts.");
+                ErrorHandler.Warning($"Congratulations! You guessed the correct number in {i++} attempts.");
                 return;
             }
-            if (i == triesNumber)
+            if (i + 1 == triesNumber)
             {
-                Console.WriteLine("I'm sorry, you lost\n");
+                ErrorHandler.Alert("I'm sorry, you have lost\n");
                 return;
             }
         }
