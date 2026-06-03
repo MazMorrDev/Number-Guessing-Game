@@ -30,4 +30,14 @@ public class RecordService(StorageService storageService)
         }
     }
 
+    public void ShowRecords()
+    {
+        var records = _storageService.Load();
+
+        ConsoleWriter.WriteWithFontColor("Difficulty | Attempts | Time", ConsoleColor.DarkGreen);
+        foreach (var item in records)
+        {
+            Console.WriteLine($"{item.Difficulty} | {item.Attempts} | {item.Time}");
+        }
+    }
 }

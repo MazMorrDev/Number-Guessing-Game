@@ -23,8 +23,12 @@ while (true)
     "\nType \"n\" if not or press Enter key to play again." +
     "\nType \"r\" for watch actual records");
 
-    string? input =Console.ReadLine();
+    string? input = Console.ReadLine();
     if (input == "n") return;
-    if(input == "r")
+    if (input == "r") {
+        recordService.ShowRecords();
+        Console.WriteLine("\nPress enter when you want to continue\n");
+        Console.ReadLine();
+    }
 }
 
