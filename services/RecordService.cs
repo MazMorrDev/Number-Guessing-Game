@@ -23,6 +23,7 @@ public class RecordService(StorageService storageService)
         }
         else if (storedRecord.Attempts <= record.Attempts)
         {
+            ConsoleWriter.WriteWithBackColor("Congratulations you have a new record", ConsoleColor.Green);
             records.Remove(storedRecord);
             records.Add(record);
             _storageService.Save(records);

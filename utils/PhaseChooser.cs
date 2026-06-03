@@ -4,7 +4,7 @@ namespace NumberGuessingGame;
 
 public class PhaseChooser(RecordService recordService)
 {
-    private readonly RecordService _recordService = recordService; 
+    private readonly RecordService _recordService = recordService;
     public int? ChooseDifficulty()
     {
         Console.WriteLine("Please select the difficulty level:\n" +
@@ -41,18 +41,20 @@ public class PhaseChooser(RecordService recordService)
     {
         Stopwatch stopwatch = new();
         stopwatch.Start();
-
-        Difficulty difficulty;
-
-        switch (triesNumber)
+        var difficulty = triesNumber switch
         {
-            case 10: difficulty = Difficulty.Easy; break;
-            case 5: difficulty = Difficulty.Medium; break;
-            case 3: difficulty = Difficulty.Hard; break;
-            default: difficulty = Difficulty.Medium; break;
-        }
+            10 => Difficulty.Easy,
+            5 => Difficulty.Medium,
+            3 => Difficulty.Hard,
+            _ => Difficulty.Medium,
+        };
         Console.WriteLine($"\nLet's start the game!");
 
+        EndLoop(triesNumber, randomNumber, stopwatch, difficulty);
+    }
+
+    public void EndLoop(int? triesNumber, int randomNumber, Stopwatch stopwatch, Difficulty difficulty)
+    {
         for (int i = 0; i < triesNumber; i++)
         {
             Console.WriteLine($"\nEnter your guess:");
@@ -77,8 +79,8 @@ public class PhaseChooser(RecordService recordService)
             {
                 ErrorHandler.Warning($"Congratulations! You guessed the correct number in {i++} attempts.");
                 stopwatch.Stop();
-                ConsoleWriter.WriteWithFontColor($"Time: {stopwatch.Elapsed.Seconds}", ConsoleColor.Green);
-
+                ConsoleWriter.WriteWithFontColor($"Time: {stopwatch.Elapsed.Seconds} seconds", ConsoleColor.Green);
+                _recordService.CreateRecord(i, stopwatch, difficulty);
                 return;
             }
             if (i + 1 == triesNumber)
